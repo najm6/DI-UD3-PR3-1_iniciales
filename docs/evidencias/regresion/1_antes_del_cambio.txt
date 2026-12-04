@@ -1,0 +1,6 @@
+00:00 +0: loading test/unit/reglas_personaje_test.dart
+00:00 +0: test/unit/reglas_personaje_test.dart: U-01 calcularAtributosFisicos suma el bonificador de la clase a la base
+00:00 +1: test/unit/reglas_personaje_test.dart: U-02 calcularAtributosMentales aplica los bonos del equipo y suma los puntos
+00:00 +2: loading test/integracion/flujo_completo_test.dart
+00:01 +2: test/integracion/flujo_completo_test.dart: I-01 Los datos de las 3 pantallas llegan a la ficha final
+00:04 +3: All tests passed!
