@@ -33,7 +33,7 @@ Aplicación Flutter de 4 pantallas para crear un personaje de rol:
 
 **Qué se comprueba y por qué.** Se han elegido las partes con *lógica* de la aplicación (los cálculos de atributos y la validación) y las interacciones principales del usuario (elegir raza y equipo), porque son las que pueden producir datos incorrectos en la ficha. La prueba de integración recorre el flujo completo porque el mayor riesgo de una app de varias pantallas es que un dato se pierda o se altere al pasar de una a otra.
 
-**Refactorización previa (sin cambiar el comportamiento).** Los cálculos estaban escritos dentro de los `State` de Pantalla2 y Pantalla3, y no se podían probar aislados. Se extrajeron a funciones puras en `lib/logic/reglas_personaje.dart` (`calcularAtributosFisicos`, `calcularAtributosMentales`, `sumarPuntos`), y la lista de equipo pasó a `lib/data/equipo_disponible.dart`. Las pantallas llaman ahora a esas funciones con los mismos valores de antes (commit `272dc36`).
+**Refactorización previa (sin cambiar el comportamiento).** Los cálculos estaban escritos dentro de los `State` de Pantalla2 y Pantalla3, y no se podían probar aislados. Se extrajeron a funciones puras en `lib/logic/reglas_personaje.dart` (`calcularAtributosFisicos`, `calcularAtributosMentales`, `sumarPuntos`), y la lista de equipo pasó a `lib/data/equipo_disponible.dart`. Las pantallas llaman ahora a esas funciones con los mismos valores de antes (commit `eb01bb6`).
 
 **Herramientas.**
 - Pruebas unitarias: `test()` y `expect()` del paquete `flutter_test`.
@@ -167,7 +167,7 @@ Se ejecutó 3 veces seguidas con el mismo resultado (sin fallos intermitentes).
 
 | # | Incidencia | Origen | Solución |
 |---|---|---|---|
-| INC-1 | El `widget_test.dart` de la plantilla de Flutter busca un contador ("0", botón +) que la app no tiene. | **Test** (obsoleto, de la plantilla) | Eliminado (commit `bdee8af`) |
+| INC-1 | El `widget_test.dart` de la plantilla de Flutter busca un contador ("0", botón +) que la app no tiene. | **Test** (obsoleto, de la plantilla) | Eliminado (commit `cec1ca1`) |
 | INC-2 | W-02 se colgaba en `pumpAndSettle` solo cuando se ejecutaba **después** de W-01. `rootBundle` guarda en caché la lectura de `razas.json`; esa lectura, iniciada en el test anterior, no se completa en el siguiente y el `CircularProgressIndicator` gira para siempre. | **Test** (entorno de pruebas) | `setUp(() => rootBundle.clear())` y el ayudante `test/helpers/esperar_carga.dart`, que deja correr el tiempo real con `runAsync` hasta que termina la carga |
 | INC-3 | Con una pantalla de 360 px, varias filas título + "XX / 60 puntos" se desbordan (`RenderFlex overflowed`). | **Mayormente test**: la fuente de pruebas de Flutter dibuja cada letra tan ancha como alta, más que la fuente real. **Riesgo real en la app**: esas filas no usan `Expanded`/`Flexible`, así que en móviles estrechos o con la letra del sistema grande también se desbordarían. | Los tests usan 412 × 915 (móvil habitual). En la app **no se corrige** (no es obligatorio); se propone envolver el título en `Expanded` |
 | INC-4 | En W-02, después del SnackBar no se puede usar `pumpAndSettle`, porque el `TextField` con foco mantiene el cursor parpadeando. | **Test** | Se espera un tiempo fijo con `pump(Duration(seconds: 1))` |
@@ -177,7 +177,7 @@ Se ejecutó 3 veces seguidas con el mismo resultado (sin fallos intermitentes).
 
 **Funcionalidad elegida:** cálculo de los atributos físicos según la clase (`calcularAtributosFisicos`), cubierta por U-01 e I-01.
 
-**Cambio realizado (lógica, no estético)** — commit `f13dbb2`:
+**Cambio realizado (lógica, no estético)** — commit `e467cac`:
 
 ```dart
 // ANTES
@@ -202,16 +202,16 @@ Evidencias: `docs/evidencias/regresion/1_antes_del_cambio.txt`, `2_despues_del_c
 - Con el cambio, el Guardián obtiene fuerza 12 + 2·1 = **14** en lugar de 13. U-01 lo detecta directamente en la función.
 - I-01 lo detecta a nivel de app: la ficha final muestra **43 / 60** en atributos físicos, así que "42 / 60 puntos" ya solo aparece una vez (en los mentales).
 - U-02 sigue pasando porque los atributos mentales no dependen de la clase. Esto confirma que el cambio solo afecta a lo previsto.
-- **Conclusión:** el cambio rompía un comportamiento ya verificado, y las pruebas lo detectaron. Se decidió **revertirlo** (`git revert`, commit `924ab4c`) y las 6 pruebas vuelven a pasar. Si el cambio hubiera sido un requisito nuevo, lo correcto sería mantenerlo y actualizar a 14 el valor esperado de U-01 (y el texto de I-01).
+- **Conclusión:** el cambio rompía un comportamiento ya verificado, y las pruebas lo detectaron. Se decidió **revertirlo** (`git revert`, commit `1360ec2`) y las 6 pruebas vuelven a pasar. Si el cambio hubiera sido un requisito nuevo, lo correcto sería mantenerlo y actualizar a 14 el valor esperado de U-01 (y el texto de I-01).
 
 ## 7. Historial de Git
 
 | Commit | Contenido |
 |---|---|
-| `2eb7da8` | Aplicación original |
-| `272dc36` | Refactorización: extraer los cálculos a `lib/logic` (sin cambiar el comportamiento) |
-| `4aa41d3` | Añadir las 6 pruebas y el script de ejecución |
-| `bdee8af` | Corregir los tests tras la primera ejecución y eliminar el test de la plantilla |
-| `f13dbb2` | **Regresión:** el bonificador de clase se multiplica por 2 |
-| `924ab4c` | Revertir el cambio de regresión |
+| `04d1131` | Aplicación original |
+| `eb01bb6` | Refactorización: extraer los cálculos a `lib/logic` (sin cambiar el comportamiento) |
+| `2e4019b` | Añadir las 6 pruebas y el script de ejecución |
+| `cec1ca1` | Corregir los tests tras la primera ejecución y eliminar el test de la plantilla |
+| `e467cac` | **Regresión:** el bonificador de clase se multiplica por 2 |
+| `1360ec2` | Revertir el cambio de regresión |
 | *(siguiente)* | Plan de pruebas con resultados y evidencias |
