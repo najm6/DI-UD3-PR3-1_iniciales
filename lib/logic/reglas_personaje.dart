@@ -20,14 +20,21 @@ const int baseInteligencia = 14;
 const int basePercepcion = 17;
 const int baseVoluntad = 8;
 
+/// Multiplicador que se aplica al bonificador de la clase.
+/// CAMBIO PARA LA REGRESIÓN: antes el bonificador se sumaba una vez (x1);
+/// ahora se duplica (x2) para que la clase tenga más peso.
+const int multiplicadorBonusClase = 2;
+
 /// Devuelve los atributos físicos iniciales [fuerza, destreza, resistencia]
-/// sumando a los valores base el bonificador de la clase elegida.
+/// sumando a los valores base el bonificador de la clase elegida
+/// multiplicado por [multiplicadorBonusClase].
 /// Si todavía no hay clase elegida (null) se devuelven los valores base.
 List<double> calcularAtributosFisicos(ClaseData? clase) {
   return [
-    (baseFuerza + (clase?.fuerza ?? 0)).toDouble(),
-    (baseDestreza + (clase?.destreza ?? 0)).toDouble(),
-    (baseConstitucion + (clase?.constitucion ?? 0)).toDouble(),
+    (baseFuerza + multiplicadorBonusClase * (clase?.fuerza ?? 0)).toDouble(),
+    (baseDestreza + multiplicadorBonusClase * (clase?.destreza ?? 0)).toDouble(),
+    (baseConstitucion + multiplicadorBonusClase * (clase?.constitucion ?? 0))
+        .toDouble(),
   ];
 }
 
