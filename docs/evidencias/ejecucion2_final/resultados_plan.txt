@@ -1,0 +1,10 @@
+00:00 +0: loading test/unit/reglas_personaje_test.dart
+00:00 +0: test/unit/reglas_personaje_test.dart: U-01 calcularAtributosFisicos suma el bonificador de la clase a la base
+00:00 +1: test/unit/reglas_personaje_test.dart: U-02 calcularAtributosMentales aplica los bonos del equipo y suma los puntos
+00:00 +2: loading test/widget/pantallas_widget_test.dart
+00:01 +2: test/widget/pantallas_widget_test.dart: W-01 Al tocar la raza Enano, el panel muestra sus datos
+00:03 +3: test/widget/pantallas_widget_test.dart: W-02 Con el nombre vacío no avanza y muestra un aviso
+00:03 +4: test/widget/pantallas_widget_test.dart: W-03 Al elegir la Capa del vigía se actualizan los atributos mentales
+00:04 +5: loading test/integracion/flujo_completo_test.dart
+00:05 +5: test/integracion/flujo_completo_test.dart: I-01 Los datos de las 3 pantallas llegan a la ficha final
+00:08 +6: All tests passed!

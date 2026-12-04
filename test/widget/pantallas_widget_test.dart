@@ -4,6 +4,7 @@
 // Ejecutar:  flutter test test/widget
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantalla_1/models/clase_data.dart';
 import 'package:pantalla_1/models/raza.dart';
@@ -12,9 +13,11 @@ import 'package:pantalla_1/screens/pantalla2.dart';
 import 'package:pantalla_1/screens/pantalla3.dart';
 import 'package:pantalla_1/widgets/atributo_card.dart';
 
-/// Simula la pantalla de un móvil (360 x 780 puntos lógicos).
+import '../helpers/esperar_carga.dart';
+
+/// Simula la pantalla de un móvil tipo Pixel 7 (412 x 915 puntos lógicos).
 void usarPantallaMovil(WidgetTester tester) {
-  tester.view.physicalSize = const Size(1080, 2340);
+  tester.view.physicalSize = const Size(1236, 2745);
   tester.view.devicePixelRatio = 3.0;
   addTearDown(tester.view.reset);
 }
@@ -28,11 +31,15 @@ Finder valorDeAtributo(String nombreAtributo, String valor) {
 }
 
 void main() {
+  // rootBundle guarda en caché los JSON leídos. La lectura cacheada en un test
+  // anterior no se completa en el siguiente, así que se vacía antes de cada test.
+  setUp(() => rootBundle.clear());
+
   // W-01 ---------------------------------------------------------------------
   testWidgets('W-01 Al tocar la raza Enano, el panel muestra sus datos', (tester) async {
     usarPantallaMovil(tester);
     await tester.pumpWidget(const MaterialApp(home: Pantalla1()));
-    await tester.pumpAndSettle(); // espera a que se cargue razas.json
+    await esperarCarga(tester); // espera a que se cargue razas.json
 
     // Estado inicial: la primera raza (Elfo) está seleccionada
     expect(find.text('ELFO DEL BOSQUE'), findsOneWidget);
@@ -52,7 +59,7 @@ void main() {
   testWidgets('W-02 Con el nombre vacío no avanza y muestra un aviso', (tester) async {
     usarPantallaMovil(tester);
     await tester.pumpWidget(const MaterialApp(home: Pantalla1()));
-    await tester.pumpAndSettle();
+    await esperarCarga(tester);
 
     // Acción: borrar el nombre (primer TextField) y pulsar "Siguiente"
     await tester.enterText(find.byType(TextField).first, '   ');
@@ -61,8 +68,10 @@ void main() {
 
     // Resultado: aparece el aviso y NO se navega a la Pantalla 2
     expect(find.text('Escribe el nombre del aventurero.'), findsOneWidget);
-    await tester.pumpAndSettle();
+    // Se espera 1 s (no pumpAndSettle: el cursor del TextField sigue parpadeando)
+    await tester.pump(const Duration(seconds: 1));
     expect(find.byType(Pantalla2), findsNothing);
+    expect(find.text('FORJA TU HÉROE'), findsOneWidget); // seguimos en Pantalla 1
   });
 
   // W-03 ---------------------------------------------------------------------
