@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../logic/reglas_personaje.dart';
 import '../models/clase_data.dart';
 import '../models/raza.dart';
 import '../theme/app_colors.dart';
@@ -72,14 +73,8 @@ class _Pantalla2State extends State<Pantalla2> {
     return _clases[_seleccionada];
   }
 
-  List<double> get _valoresFisicos {
-    final clase = _claseSeleccionada;
-    return [
-      (12 + (clase?.fuerza ?? 0)).toDouble(),
-      (16 + (clase?.destreza ?? 0)).toDouble(),
-      (13 + (clase?.constitucion ?? 0)).toDouble(),
-    ];
-  }
+  // El cálculo está en lib/logic/reglas_personaje.dart (probado con test unitario U-01)
+  List<double> get _valoresFisicos => calcularAtributosFisicos(_claseSeleccionada);
 
   // Fila de tarjetas, con estados de carga / error / vacío
   Widget _filaClases() {

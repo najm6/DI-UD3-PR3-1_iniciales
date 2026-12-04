@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../data/equipo_disponible.dart';
+import '../logic/reglas_personaje.dart';
 import '../models/atributo_mental.dart';
 import '../models/clase_data.dart';
-import '../models/item_equipo.dart';
 import '../models/raza.dart';
 import '../theme/app_colors.dart';
 import '../widgets/atributo_card.dart';
@@ -34,63 +35,35 @@ class Pantalla3 extends StatefulWidget {
 class _Pantalla3State extends State<Pantalla3> {
   int _seleccionado = 0;
 
-  static const _equipo = [
-    ItemEquipo(
-      nombre: 'Arco de fresno',
-      categoria: 'Arma',
-      detalle: 'alcance medio',
-      imagen: 'assets/images/ashwoodBowInTheTorchlitDungeon.png',
-      bonoPercepcion: 2,
-      bonoInteligencia: 1,
-    ),
-    ItemEquipo(
-      nombre: 'Capa del vigía',
-      categoria: 'Armadura',
-      detalle: 'ligera',
-      imagen: 'assets/images/watcherCloakInTheStoneKeep.png',
-      bonoPercepcion: 1,
-      bonoVoluntad: 2,
-    ),
-    ItemEquipo(
-      nombre: 'Poción menor',
-      categoria: 'Consumible',
-      detalle: 'cura 4 PV',
-      imagen: 'assets/images/minorHealingPotionCard.png',
-      bonoInteligencia: 2,
-      bonoVoluntad: 1,
-    ),
-  ];
-
-  // Valores base (sin equipo)
-  static const int _baseInteligencia = 14;
-  static const int _basePercepcion = 17;
-  static const int _baseVoluntad = 8;
+  // La lista de equipo está en lib/data/equipo_disponible.dart
+  static const _equipo = equipoDisponible;
 
   static const _puntosMax = 60;
 
-  // Ahora es un getter: se recalcula en cada build según el equipo elegido
+  // Se recalcula en cada build según el equipo elegido.
+  // El cálculo está en lib/logic/reglas_personaje.dart (test unitario U-02)
   List<AtributoMental> get _atributos {
-    final item = _equipo[_seleccionado];
+    final valores = calcularAtributosMentales(_equipo[_seleccionado]);
     return [
       AtributoMental(
         nombre: 'INTELIGENCIA',
-        valor: _baseInteligencia + item.bonoInteligencia,
+        valor: valores[0],
         color: AppColors.primary,
       ),
       AtributoMental(
         nombre: 'PERCEPCIÓN',
-        valor: _basePercepcion + item.bonoPercepcion,
+        valor: valores[1],
         color: AppColors.secondary,
       ),
       AtributoMental(
         nombre: 'VOLUNTAD',
-        valor: _baseVoluntad + item.bonoVoluntad,
+        valor: valores[2],
         color: AppColors.terracotta,
       ),
     ];
   }
 
-  int get _puntosUsados => _atributos.fold(0, (s, a) => s + a.valor);
+  int get _puntosUsados => sumarPuntos(_atributos.map((a) => a.valor));
 
   Widget _seccion(String titulo, {String? trailing}) {
     return Row(
