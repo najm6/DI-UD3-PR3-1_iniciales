@@ -1,0 +1,26 @@
+[
+  {
+    "nombre": "Elfo",
+    "imagen": "assets/images/elfo_pnt1.png",
+    "titulo": "ELFO DEL BOSQUE",
+    "descripcion": "Ágil y atento a la magia antigua. Se mueve con soltura entre los árboles.",
+    "habilidades": ["Paso ligero", "Visión nocturna"],
+    "origen": "Bosque de Lúmina"
+  },
+  {
+    "nombre": "Humano",
+    "imagen": "assets/images/humano_pnt1.png",
+    "titulo": "GUARDIÁN HUMANO",
+    "descripcion": "Adaptable y decidido, destaca por su ingenio y valentía.",
+    "habilidades": ["Versátil", "Liderazgo"],
+    "origen": "Reino de Valdoria"
+  },
+  {
+    "nombre": "Enano",
+    "imagen": "assets/images/enano_pnt1.png",
+    "titulo": "GUERRERO ENANO",
+    "descripcion": "Resistente y tenaz, domina la forja y protege a los suyos.",
+    "habilidades": ["Gran resistencia", "Maestro artesano"],
+    "origen": "Montañas de Thar"
+  }
+]

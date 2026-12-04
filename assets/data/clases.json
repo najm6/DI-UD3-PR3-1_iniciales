@@ -1,0 +1,35 @@
+[
+  {
+    "id": "Guardián",
+    "nombre": "Guerrero",
+    "descripcion": "Los guardianes son expertos en proteger a sus aliados y resistir ataques enemigos. Su rasgo principal es la defensa, lo que les permite absorber daño y mantener la línea de batalla.",
+    "ventaja": "La fuerza mejora tu capacidad de infligir daño cuerpo a cuerpo.",
+    "bonificadores": {
+      "fuerza": 1,
+      "destreza": 0,
+      "constitucion": 0
+    }
+  },
+  {
+    "id": "Arcanista",
+    "nombre": "Mago",
+    "descripcion": "Los arcanistas son maestros de los conocimientos mágicos, capaces de lanzar hechizos poderosos que pueden cambiar el curso de una batalla. Su rasgo principal es la inteligencia, lo que les permite dominar las artes arcanas.",
+    "ventaja": "La constitución mejora tu resistencia a los efectos mágicos.",
+    "bonificadores": {
+      "fuerza": 0,
+      "destreza": 0,
+      "constitucion": 1
+    }
+  },
+  {
+    "id": "Explorador",
+    "nombre": "Arquero",
+    "descripcion": "Los exploradores son ágiles y precisos, capaces de moverse rápidamente por el campo de batalla y atacar desde la distancia. Su rasgo principal es la precisión, lo que les permite acertar con mayor facilidad.",
+    "ventaja": "La destreza mejora tu precisión con armas a distancia.",
+    "bonificadores": {
+      "fuerza": 0,
+      "destreza": 1,
+      "constitucion": 0
+    }
+  }
+]
